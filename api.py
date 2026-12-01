@@ -58,7 +58,8 @@ class EVCCApi:
         try:
             response = requests.post(
                 url=f"{self.base_url}/auth/login", 
-                json={"password": self.password}
+                json={"password": self.password},
+                timeout=10
             )
             
             if response.status_code == 200:
@@ -86,7 +87,7 @@ class EVCCApi:
         
         if self.auth_cookie is not None:
             try:
-                requests.post(f"{self.base_url}/auth/logout")
+                requests.post(f"{self.base_url}/auth/logout", timeout=10)
                 self.auth_cookie = None
                 return True
             except Exception as e:
@@ -350,7 +351,7 @@ class EVCCApi:
         try:
             cookies = self.get_cookies()
             
-            response = requests.get(f"{self.base_url}/state", cookies=cookies)
+            response = requests.get(f"{self.base_url}/state", cookies=cookies, timeout=10)
             
             if response.status_code != 200:
                 Domoticz.Error(f"Failed to get EVCC state: {response.status_code}")
@@ -377,7 +378,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.post(
                 f"{self.base_url}/loadpoints/{loadpoint_id}/mode/{mode}", 
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             if response.status_code == 200:
                 Domoticz.Log(f"Successfully changed charging mode to {mode} for loadpoint {loadpoint_id}")
@@ -395,7 +397,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.post(
                 f"{self.base_url}/loadpoints/{loadpoint_id}/phases/{phases}", 
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             if response.status_code == 200:
                 Domoticz.Log(f"Successfully changed charging phases to {phases} for loadpoint {loadpoint_id}")
@@ -413,7 +416,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.post(
                 f"{self.base_url}/loadpoints/{loadpoint_id}/minsoc/{min_soc}", 
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             if response.status_code == 200:
                 Domoticz.Log(f"Successfully changed min SoC to {min_soc} for loadpoint {loadpoint_id}")
@@ -431,7 +435,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.post(
                 f"{self.base_url}/loadpoints/{loadpoint_id}/limitsoc/{target_soc}", 
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             if response.status_code == 200:
                 Domoticz.Log(f"Successfully changed target SoC to {target_soc} for loadpoint {loadpoint_id}")
@@ -449,7 +454,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.post(
                 f"{self.base_url}/batterymode/{mode}", 
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             if response.status_code == 200:
                 Domoticz.Log(f"Successfully changed battery mode to {mode}")
@@ -467,7 +473,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.get(
                 f"{self.base_url}/config/devices/vehicle/{vehicle_id}/status",
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             
             if response.status_code != 200:
@@ -494,7 +501,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.get(
                 f"{self.base_url}/config/devices/meter/{meter_id}/status",
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             
             if response.status_code != 200:
@@ -521,7 +529,8 @@ class EVCCApi:
             cookies = self.get_cookies()
             response = requests.get(
                 f"{self.base_url}/config/devices/charger/{charger_id}/status",
-                cookies=cookies
+                cookies=cookies,
+                timeout=10
             )
             
             if response.status_code != 200:
